@@ -1,0 +1,14 @@
+datasets
+**/models
+**/runs
+**/__pycache__
+**/*.pyc
+**/.git
+**/*.pt
+**/*.onnx
+**/*.mp4
+**/*.zip
+**/*.jpg
+**/*.jpeg
+**/*.png
+!**/placeholder.txt

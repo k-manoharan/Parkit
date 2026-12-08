@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libgl1 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ANPR + live-monitor do not use YOLO/torch. Keep this image small.
+RUN pip install --no-cache-dir \
+    fastapi uvicorn pydantic requests \
+    opencv-python-headless numpy pillow python-multipart
+
+COPY anpr ./anpr
+COPY live-monitor ./live-monitor
+
+EXPOSE 8002
+EXPOSE 8003
+
+CMD ["uvicorn", "anpr.main:app", "--host", "0.0.0.0", "--port", "8002"]

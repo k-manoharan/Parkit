@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Light Claymorphism Palette ──────────────────────────────────── */
+  --color-bg-base:     #F0F3F8;   /* Page canvas — soft blue-grey */
+  --color-bg-surface:  #FFFFFF;   /* Cards, panels — pure white */
+  --color-bg-elevated: #F8F9FA;   /* Inputs, nested surfaces — off-white */
+  --color-border-hairline: #E8ECF2; /* Dividers, hairlines */
+
+  --color-text-primary: #2E2E2E;  /* Main content */
+  --color-text-muted:   #6C757D;  /* Labels, captions */
+
+  /* Status signals — unchanged semantics */
+  --color-signal-available: #22c55e;
+  --color-signal-occupied:  #ef4444;
+  --color-signal-reserved:  #f59e0b;
+  --color-signal-offline:   #9ca3af;
+
+  /* Brand */
+  --color-accent-brand:       #2563eb;
+  --color-accent-brand-light: #3b82f6;
+
+  --font-sans:    "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Clay radius scale */
+  --radius-clay-lg: 24px;
+  --radius-clay-md: 18px;
+  --radius-clay-sm: 12px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Clay shadow utilities (light clay palette) ──────────────────────────── */
+/* Reference from ManoFrontend: shadowColor #A3B1C6, offset(6,8), opacity 0.28-0.35, radius 16-20 */
+.shadow-clay-raised {
+  box-shadow:
+    6px 8px 16px rgba(163, 177, 198, 0.45),
+    -2px -3px 8px rgba(255, 255, 255, 0.92);
+}
+.shadow-clay-sm {
+  box-shadow:
+    4px 5px 10px rgba(163, 177, 198, 0.35),
+    -1px -2px 5px rgba(255, 255, 255, 0.85);
+}
+.shadow-clay-glow {
+  box-shadow:
+    0 0 0 2px rgba(37, 99, 235, 0.2),
+    0 6px 18px rgba(37, 99, 235, 0.25);
+}
+.shadow-clay-inset {
+  box-shadow:
+    inset 3px 3px 7px rgba(163, 177, 198, 0.4),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+}
+
+/* Clay press: flatten shadow to simulate pressed-in */
+.clay-press-active {
+  box-shadow: inset 2px 2px 5px rgba(163, 177, 198, 0.4),
+              inset -1px -1px 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Card settle-in entrance animation */
+@keyframes clay-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-clay-settle {
+  animation: clay-settle 200ms ease-out both;
+}
+
+/* Modal entrance: scale + fade */
+@keyframes clay-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-clay-modal {
+  animation: clay-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes slot-glow {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  100% {
+    box-shadow: 0 0 18px 2px currentColor;
+  }
+}
+
+.live-pulse {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+.slot-pulse {
+  animation: slot-glow 200ms ease-out;
+}

@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import app from '../../src/app';
 import { prisma } from '../../src/database/prismaClient';
@@ -7,7 +8,7 @@ describe('AdminUser Endpoints', () => {
 
   beforeAll(async () => {
     await prisma.adminUser.deleteMany({ where: { email: 'admin_me@test.com' } });
-    const passwordHash = await require('bcrypt').hash('password123', 10);
+    const passwordHash = await bcrypt.hash('password123', 10);
     const facility = await prisma.facility.findFirst();
     await prisma.adminUser.create({
       data: { facility_id: facility!.facility_id, name: 'Me Admin', email: 'admin_me@test.com', password_hash: passwordHash, role: 'SUPER_ADMIN' }

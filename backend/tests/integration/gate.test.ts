@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import app from '../../src/app';
 import { prisma } from '../../src/database/prismaClient';
@@ -8,7 +9,7 @@ describe('Gate Endpoints', () => {
   let facilityId: number;
 
   beforeAll(async () => {
-    const passwordHash = await require('bcrypt').hash('password123', 10);
+    const passwordHash = await bcrypt.hash('password123', 10);
     const facility = await prisma.facility.findFirst();
     facilityId = facility!.facility_id;
     

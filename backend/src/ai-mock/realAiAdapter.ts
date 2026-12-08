@@ -1,14 +1,14 @@
 import axios from 'axios';
 import { AiAdapter, BoxDetection, PlateReading, SlotOccupancyReading } from './aiAdapter.interface';
 import { prisma } from '../database/prismaClient';
-import { DetectedStatus, DetectionType } from '@prisma/client';
+import { DetectionType } from '@prisma/client';
 import { logger } from '../middleware/requestLogger';
 
 export class RealAiAdapter implements AiAdapter {
   private slotExtractionUrl = process.env.SLOT_EXTRACTION_URL || 'http://localhost:8001/extract-slots';
   private anprUrl = process.env.ANPR_URL || 'http://localhost:8002/detect-plate';
 
-  async getSlotOccupancy(cameraId: number): Promise<SlotOccupancyReading[]> {
+  async getSlotOccupancy(_cameraId: number): Promise<SlotOccupancyReading[]> {
     // In real mode, the live-monitor sidecar pushes updates to our HTTP endpoint.
     // So this polling method can just return empty, or we could fetch current state from DB.
     return [];

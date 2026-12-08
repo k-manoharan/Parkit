@@ -64,7 +64,9 @@ export class AlertService {
     try {
       const io = getIo();
       io.of('/alerts').to(`facility_${alert.facility_id}`).emit('alert:resolved', alert);
-    } catch (e) {}
+    } catch {
+      // Socket.IO may not be initialized in unit/integration tests
+    }
 
     return alert;
   }

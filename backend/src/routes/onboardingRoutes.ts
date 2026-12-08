@@ -2,8 +2,6 @@ import { Router } from 'express';
 import { OnboardingController } from '../controllers/onboardingController';
 import { validateRequest } from '../middleware/validateRequest';
 import {
-  confirmDetectionSchema,
-  markDuplicateSchema,
   onboardingCamerasSchema,
   onboardingFacilitySchema,
   onboardingGatesSchema,

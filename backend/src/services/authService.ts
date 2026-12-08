@@ -4,7 +4,6 @@ import { prisma } from '../database/prismaClient';
 import { config } from '../config/env';
 import { AppError } from '../middleware/errorHandler';
 import { HTTP_STATUS } from '../config/constants';
-import { AdminRole } from '@prisma/client';
 
 export class AuthService {
   static generateTokens(payload: { id: number; type: 'user' | 'admin'; role?: string }) {

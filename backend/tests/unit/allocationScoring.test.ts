@@ -1,4 +1,4 @@
-import { AllocationEngine, WEIGHT_DISTANCE, WEIGHT_ZONE_CONGESTION, WEIGHT_TYPE_MATCH } from '../../src/services/allocationEngine';
+import { AllocationEngine } from '../../src/services/allocationEngine';
 
 describe('Allocation Engine Scoring', () => {
   it('should identify compatible slots correctly', () => {

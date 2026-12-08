@@ -29,7 +29,7 @@ describe('Allocation Engine Full Lot', () => {
     });
 
     // Create Zone
-    const zone = await prisma.zone.create({
+    await prisma.zone.create({
       data: {
         facility_id: facility.facility_id,
         name: 'Zone A',

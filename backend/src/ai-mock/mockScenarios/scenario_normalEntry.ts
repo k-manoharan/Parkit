@@ -6,7 +6,6 @@
  * 2. A few seconds later, the assigned slot flips to OCCUPIED.
  */
 import { AiAdapter } from '../aiAdapter.interface';
-import { prisma } from '../../database/prismaClient';
 
 export async function runNormalEntry(
   adapter: AiAdapter,

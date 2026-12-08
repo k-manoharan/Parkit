@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import app from '../../src/app';
 import { prisma } from '../../src/database/prismaClient';
@@ -7,8 +8,8 @@ describe('Facility Endpoints', () => {
   let facilityId: number;
 
   beforeAll(async () => {
-    const passwordHash = await require('bcrypt').hash('password123', 10);
-    const admin = await prisma.adminUser.upsert({
+    const passwordHash = await bcrypt.hash('password123', 10);
+    await prisma.adminUser.upsert({
       where: { email: 'admin_fac@test.com' },
       update: {},
       create: {

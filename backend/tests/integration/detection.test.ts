@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import request from 'supertest';
 import app from '../../src/app';
 import { prisma } from '../../src/database/prismaClient';
@@ -10,9 +11,9 @@ describe('Detection Endpoints', () => {
 
   beforeAll(async () => {
     // Generate admin token for GET tests
-    const passwordHash = await require('bcrypt').hash('password123', 10);
+    const passwordHash = await bcrypt.hash('password123', 10);
     const facility = await prisma.facility.findFirst();
-    const admin = await prisma.adminUser.upsert({
+    await prisma.adminUser.upsert({
       where: { email: 'admin_det@test.com' },
       update: {},
       create: {
